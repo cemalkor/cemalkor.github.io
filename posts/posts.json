@@ -1,5 +1,17 @@
 [
   {
+    "slug": "sektorler-acikti",
+    "file": "sektorler-acikti.md",
+    "file_en": "sektorler-acikti.en.md",
+    "title": "Sektörler Açıktı: Bir Açığı Kapatmaya Giderken Bulunan Açık",
+    "title_en": "The Sectors Were Open: Finding a Hole While Closing One",
+    "date": "2026-08-22",
+    "tags": ["NFC", "Güvenlik", "Saha"],
+    "tags_en": ["NFC", "Security", "Field"],
+    "summary": "Kapatmaya gittiğimiz açık bizimdi; dönerken bulduğum açık başkasının. Üç günde 1880 cihaz, kâğıda bakmadan başlanan bir iş ve çıkış sabahı merak edip telefona okuttuğum bir otel kartı.",
+    "summary_en": "The hole we went to close was ours; the one I found on the way back was someone else's. 1,880 devices in three days, a job started without reading the paperwork, and a hotel key card I tapped with my phone out of curiosity on checkout morning."
+  },
+  {
     "slug": "fuota-kurtarma-operasyonu",
     "file": "fuota-kurtarma-operasyonu.md",
     "file_en": "fuota-kurtarma-operasyonu.en.md",

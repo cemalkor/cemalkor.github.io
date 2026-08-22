@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sectors Were Open: Finding a Hole While Closing One — Cemal Kör</title>
+<meta name="description" content="The hole we went to close was ours; the one I found on the way back was someone else's. 1,880 devices in three days, a job started without reading the paperwork, and a hotel key card I tapped with my phone out of curiosity on checkout morning.">
+<meta name="author" content="Cemal Kör">
+
+<!-- Uretilen dosya - elle duzenleme. Kaynak: posts/ + tools/yazi-sayfa-uret.ps1 -->
+<link rel="canonical" href="https://cemalkor.com.tr/blog/sektorler-acikti/en/">
+<link rel="alternate" hreflang="tr" href="https://cemalkor.com.tr/blog/sektorler-acikti/">
+<link rel="alternate" hreflang="en" href="https://cemalkor.com.tr/blog/sektorler-acikti/en/">
+<link rel="alternate" hreflang="x-default" href="https://cemalkor.com.tr/blog/sektorler-acikti/">
+
+<link rel="alternate" type="application/rss+xml" title="Cemal Kör — Blog (TR)" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Cemal Kör — Blog (EN)" href="/feed.en.xml">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cemal Kör">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="tr_TR">
+<meta property="og:title" content="The Sectors Were Open: Finding a Hole While Closing One — Cemal Kör">
+<meta property="og:description" content="The hole we went to close was ours; the one I found on the way back was someone else's. 1,880 devices in three days, a job started without reading the paperwork, and a hotel key card I tapped with my phone out of curiosity on checkout morning.">
+<meta property="og:url" content="https://cemalkor.com.tr/blog/sektorler-acikti/en/">
+<meta property="og:image" content="https://cemalkor.com.tr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="article:published_time" content="2026-08-22">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Sectors Were Open: Finding a Hole While Closing One — Cemal Kör">
+<meta name="twitter:description" content="The hole we went to close was ours; the one I found on the way back was someone else's. 1,880 devices in three days, a job started without reading the paperwork, and a hotel key card I tapped with my phone out of curiosity on checkout morning.">
+<meta name="twitter:image" content="https://cemalkor.com.tr/og.png">
+
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F8F6;
+  --ink:#17251F;
+  --ink-soft:#4A5A52;
+  --pcb:#1E6E52;          /* solder-mask yeşili */
+  --pcb-dark:#124534;
+  --copper:#B87333;       /* bakır iz */
+  --line:#D8DED9;
+  --card:#FFFFFF;
+  --term-bg:#0E1B15;
+  --term-green:#6FDCA8;
+  --term-dim:#3E6B57;
+  --mist:#EDF2EE;          /* tag, kod, footer zemini */
+  --prose:#26352E;         /* blog yazı metni */
+  --nav-bg:rgba(247,248,246,.92);
+  --wire:#17251F;          /* footer kablo izolasyonu */
+  --btn-ink:#FFFFFF;       /* dolu buton/seçim yazısı — koyu zeminde beyaz, 6.2:1 */
+  /* terminal metni: terminal her iki temada da koyu zeminli, o yüzden tek değer yeter.
+     --term-dim kenarlık/nokta gibi dekoratif işler için sönük kalıyor; metin WCAG AA
+     için ayrıldı (açık temada 2.9:1 idi, şimdi 5.26:1) */
+  --term-dim-text:#66967F;
+  --mono:'IBM Plex Mono',monospace;
+  --sans:'IBM Plex Sans',sans-serif;
+  --disp:'Space Grotesk',sans-serif;
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --paper:#0F1712;
+  --ink:#E4ECE7;
+  --ink-soft:#9DB0A6;
+  --pcb:#4CB98A;
+  --pcb-dark:#2E7B5B;
+  --copper:#D69350;
+  --line:#263229;
+  --card:#151F19;
+  --term-bg:#0B120E;
+  --term-dim:#557E6A;
+  --mist:#141D17;
+  --prose:#C9D6CE;
+  --nav-bg:rgba(15,23,18,.92);
+  --wire:#C9D6CE;
+  /* koyu temada --pcb açık yeşile dönüyor; beyaz yazı 2.4:1 kalıyordu (WCAG AA 4.5:1 ister).
+     Terminal siyahına çevrildi: 7.8:1 */
+  --btn-ink:#0B120E;
+  color-scheme:dark;
+}
+[data-theme="dark"] .bg-circuit .traces{opacity:.11}
+*{margin:0;padding:0;box-sizing:border-box}
+/* scroll-padding-top: nav yapışkan, bağlantıyla gelen bölümün başlığı altında kalmasın.
+   Değeri nav'ın gerçek yüksekliğinden JS hesaplıyor (menü dar ekranda iki satıra sarıyor);
+   aşağıdaki 56px yalnızca JS çalışmadan önceki ilk kare için yedek. */
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h,56px)}
+/* Terminale odaklanılınca yumuşak kaydırma kapanıyor: telefonda klavye açılırken tarayıcı,
+   giriş alanını klavyenin üstünde tutmak için sayfayı kaydırmak zorunda. smooth açıkken bu
+   kaydırma ağır ağır akıyor ve ekran kendiliğinden kayıyormuş gibi duruyor; kapalıyken tek
+   karede oluyor. Odak bırakılınca menü bağlantıları yine yumuşak kayıyor. */
+html.klavye-acik{scroll-behavior:auto}
+body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.65;font-size:16px}
+::selection{background:var(--pcb);color:var(--btn-ink)}
+
+/* ---------- devre izi arka planı ---------- */
+.bg-circuit{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(0,0,0,.4) 30%,#000 80%);
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(0,0,0,.4) 30%,#000 80%)}
+.bg-circuit .traces{stroke:var(--pcb);stroke-width:2;fill:none;opacity:.08}
+.bg-circuit .traces .cu{stroke:var(--copper)}
+.bg-circuit .traces .pad{fill:var(--pcb);stroke:none}
+.bg-circuit .pulses{fill:none;stroke:var(--pcb);stroke-width:2;stroke-linecap:round;opacity:.45}
+.bg-circuit .pulses .cu{stroke:var(--copper)}
+.bg-circuit .pulses path{stroke-dasharray:40 960;animation:pulse-flow 12s linear infinite}
+@keyframes pulse-flow{to{stroke-dashoffset:-1000}}
+
+/* easter egg: konami POST testi — izler sırayla tam parlaklikta yanip söner */
+.bg-circuit.post .traces{opacity:1}
+.bg-circuit.post .traces path,.bg-circuit.post .traces circle{animation:postFlash 1.6s ease both}
+.bg-circuit.post .traces path:nth-child(3n){animation-delay:.25s}
+.bg-circuit.post .traces path:nth-child(3n+1){animation-delay:.5s}
+.bg-circuit.post .traces circle:nth-child(2n){animation-delay:.4s}
+@keyframes postFlash{0%,100%{opacity:.07}30%{opacity:1}70%{opacity:.8}}
+
+/* easter egg: pil göstergesi ve bitince uyku modu */
+.pil-v{display:inline-flex;align-items:center;gap:7px}
+.pil-svg{width:30px;height:12px;color:var(--ink-soft);flex-shrink:0}
+#pil-dolum{transition:width .5s ease}
+#uyku{position:fixed;inset:0;z-index:200;background:rgba(5,10,8,.9);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:.85rem;color:var(--term-green);cursor:pointer;user-select:none;text-align:center;padding:24px}
+#uyku[hidden]{display:none}
+
+/* easter egg: keşif rozeti + hepsini bulunca kutlama */
+.kesif-rozet{position:fixed;right:18px;bottom:18px;z-index:210;background:var(--term-bg);color:var(--term-green);font-family:var(--mono);font-size:.78rem;padding:9px 15px;border-radius:8px;border:1px solid var(--term-dim);box-shadow:0 8px 24px rgba(5,10,8,.35);opacity:0;transform:translateY(10px);transition:opacity .3s ease,transform .3s ease;pointer-events:none;max-width:min(78vw,320px)}
+.kesif-rozet.gorunur{opacity:1;transform:translateY(0)}
+.kesif-rozet[hidden]{display:none}
+.kesif-rozet b{color:#E8C48A}
+.kutlama-overlay{position:fixed;inset:0;z-index:220;background:rgba(5,10,8,.9);display:flex;align-items:center;justify-content:center;padding:24px}
+.kutlama-overlay[hidden]{display:none}
+.kutlama-kart{background:var(--term-bg);border:1px solid var(--term-dim);border-radius:14px;box-shadow:0 20px 60px rgba(5,10,8,.5);padding:34px 30px;max-width:420px;width:100%;text-align:center;font-family:var(--mono);animation:kutlaGir .35s ease both}
+.kutlama-emoji{font-size:2.6rem;line-height:1}
+.kutlama-kart h3{font-family:var(--disp);color:var(--term-green);font-size:1.3rem;margin:14px 0 10px}
+.kutlama-kart p{color:#E8C48A;font-size:.85rem;line-height:1.7;margin:0 0 22px}
+.kutlama-btnler{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+@keyframes kutlaGir{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ---------- kare dalga bölüm ayracı ---------- */
+.sq-divider{height:14px;margin:0 auto;max-width:1080px;padding:0 24px}
+.sq-divider svg{width:100%;height:14px;display:block}
+.sq-divider path{stroke:var(--line);stroke-width:1.5;fill:none}
+.sq-divider .pulse{stroke:var(--pcb);stroke-width:2;stroke-linecap:round;stroke-dasharray:30 970;animation:pulse-flow 7s linear infinite;opacity:.6}
+.sq-divider .pulse.cu{stroke:var(--copper)}
+
+/* ---------- nav ---------- */
+/* "body >" şart: yazı sonundaki önceki/sonraki bloğu da bir nav öğesi, o yapışkan olmamalı.
+   Yorumda etiketi açıkça yazma — üreteci menüyü ararken buraya takılıyor. */
+body > nav{position:sticky;top:0;z-index:50;background:var(--nav-bg);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-family:var(--mono);font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none}
+.logo b{color:var(--pcb)}
+/* gap 16px: dokuz Türkçe etiket 1080px'lik şeride 22px boşlukla sığmıyor, menü ikinci satıra
+   sarıyordu. 16px'te ~37px pay kalıyor — yazı tipi başka bir makinede biraz geniş gelse bile
+   tek satır kalsın diye. Menüye yeni bağlantı eklersen bu payı yeniden ölç. */
+.nav-links{display:flex;gap:16px;flex-wrap:wrap}
+.nav-links a{font-family:var(--mono);font-size:.82rem;color:var(--ink-soft);text-decoration:none;letter-spacing:.02em}
+.nav-links a:hover{color:var(--pcb)}
+.nav-links a::before{content:'/';color:var(--copper);margin-right:3px}
+.lang-btn{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);background:none;border:1.5px solid var(--line);border-radius:4px;padding:2px 9px;cursor:pointer;letter-spacing:.04em}
+.lang-btn:hover{color:var(--pcb);border-color:var(--pcb)}
+
+/* ---------- hero ---------- */
+header{max-width:1080px;margin:0 auto;padding:72px 24px 56px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{font-family:var(--mono);font-size:.8rem;color:var(--copper);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
+/* satir sonlari elle degil tarayiciya birakiliyor (İngilizcesi de oyleydi); balance oksuz
+   kelime birakmadan satirlari esitliyor, desteklemeyen tarayicida normal sarma olur */
+h1{font-family:var(--disp);font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+/* geniş ekranda başlık boyutu: TR'deki sabit satırlar (<br>) kolona sığacak şekilde, iki dilde aynı */
+@media (min-width:841px){h1{font-size:clamp(2.2rem,4.3vw,3rem)}}
+h1 span{color:var(--pcb)}
+.hero-sub{margin-top:18px;color:var(--ink-soft);max-width:46ch;font-size:1.05rem}
+.hero-cta{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:.85rem;text-decoration:none;padding:11px 20px;border-radius:6px;transition:transform .15s ease, box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--pcb);color:var(--btn-ink);box-shadow:0 2px 0 var(--pcb-dark)}
+/* background:none sart: <a> degil <button> olarak kullanildiginda (kutlama ekrani)
+   tarayicinin varsayilan buttonface zemini geliyor, gri kutu gibi gorunuyordu */
+.btn-ghost{background:none;border:1.5px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--copper);color:var(--copper)}
+
+/* terminal */
+.terminal{background:var(--term-bg);border-radius:10px;box-shadow:0 12px 32px rgba(14,27,21,.28);overflow:hidden;font-family:var(--mono);cursor:text}
+.term-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.06)}
+.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--term-dim)}
+.term-bar i:first-child{background:var(--copper)}
+.term-title{margin-left:auto;font-size:.7rem;color:var(--term-dim-text)}
+.term-body{padding:16px 18px 20px;font-size:.78rem;line-height:1.8;min-height:230px;max-height:230px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--term-dim) transparent}
+.term-body .t{color:var(--term-dim-text)}
+.term-body .ok{color:var(--term-green)}
+.term-body .val{color:#E8C48A}
+.term-body a{color:var(--term-green)}
+#term-form{display:flex;align-items:baseline}
+#term-in{flex:1;min-width:0;background:none;border:0;outline:0;font:inherit;color:#E8C48A;caret-color:var(--term-green);padding:0}
+#term-form:focus-within .cursor{display:none}
+@media (pointer:coarse){#term-in{font-size:16px}}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--term-green);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.terminal.disco{animation:diskoRenk .4s linear infinite}
+@keyframes diskoRenk{0%{filter:hue-rotate(0deg) saturate(2.5) brightness(1.15)}25%{filter:hue-rotate(90deg) saturate(3) brightness(1.3)}50%{filter:hue-rotate(180deg) saturate(2.5) brightness(1.15)}75%{filter:hue-rotate(270deg) saturate(3) brightness(1.3)}100%{filter:hue-rotate(360deg) saturate(2.5) brightness(1.15)}}
+/* easter egg: matrix — terminalin üstüne serilen canvas */
+.matrix-cv{position:absolute;z-index:12;border-radius:10px;pointer-events:none;opacity:0;transition:opacity .45s ease}
+.matrix-cv.acik{opacity:1}
+/* easter egg: ışınlanma — terminal çıktısı parlayıp dağılır */
+#term-out.isinla{animation:isinlan 1.5s ease-in forwards}
+@keyframes isinlan{
+  0%{opacity:1}
+  30%{filter:brightness(2.2)}
+  60%{opacity:.5;filter:brightness(3) blur(1.4px);transform:translateY(-5px)}
+  100%{opacity:0;filter:brightness(4) blur(5px);transform:translateY(-16px)}
+}
+/* NFC karşılaması: terminalin çevresinde konfeti.
+   Parçalar terminalin kenarından doğup dışarı uçuyor — ortadan çıksalar okunan metnin
+   üstünden geçerlerdi. Yatay mesafeyi JS kısıtlıyor: dar ekranda terminal viewport'a
+   yakın duruyor, taşan mutlak konumlu parça yatay kaydırma çubuğu yaratır. */
+.konfeti{position:absolute;inset:0;z-index:12;pointer-events:none}
+.konfeti i{position:absolute;left:50%;top:50%;width:7px;height:12px;border-radius:2px;
+  background:var(--k);opacity:0;
+  animation:konfetiUc var(--sure) cubic-bezier(.15,.65,.35,1) var(--gecikme) forwards}
+@keyframes konfetiUc{
+  0%{opacity:0;transform:translate(calc(-50% + var(--sx)),calc(-50% + var(--sy))) rotate(0)}
+  12%{opacity:1}
+  100%{opacity:0;transform:translate(calc(-50% + var(--sx) + var(--x)),calc(-50% + var(--sy) + var(--y))) rotate(var(--don))}
+}
+/* easter egg: don't panic — kitabın kapağındaki dostça harfler */
+.panik{display:inline-block;color:#E8C48A;font-weight:600;letter-spacing:.22em;animation:panikYanip 1.5s steps(1) 3}
+@keyframes panikYanip{50%{color:var(--term-green)}}
+.ufo-alan{position:fixed;inset:0;z-index:190;pointer-events:none;overflow:hidden}
+.ufo{position:absolute;top:8vh;left:-90px;font-size:2.9rem;animation:ufoGec 5.1s ease-in-out forwards}
+@keyframes ufoGec{
+  0%{transform:translate(0,0) rotate(-8deg);opacity:0}
+  8%{opacity:1}
+  22%{transform:translate(calc(50vw + 45px),34vh) rotate(0deg)}
+  40%{transform:translate(calc(50vw + 45px),30vh) rotate(0deg)}
+  60%{transform:translate(calc(50vw + 45px),37vh) rotate(0deg)}
+  80%{transform:translate(calc(50vw + 45px),33vh) rotate(0deg)}
+  92%{opacity:1}
+  100%{transform:translate(112vw,42vh) rotate(6deg);opacity:0}
+}
+.yesil-flas{position:fixed;inset:0;z-index:188;pointer-events:none;background:radial-gradient(circle at 50% 42vh,rgba(111,220,168,.55),rgba(111,220,168,.14) 42%,rgba(111,220,168,0) 68%);opacity:0;animation:yesilFlas .95s ease-out forwards}
+@keyframes yesilFlas{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+
+/* ---------- section genel ---------- */
+main{display:block}
+section{max-width:1080px;margin:0 auto;padding:64px 24px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px;flex-wrap:wrap}   /* wrap: // etiketi tek satirlik mono metin, cok dar ekranda (280px) basligin yanina sigmayip tasiyordu */
+.sec-head h2{font-family:var(--disp);font-size:1.7rem;font-weight:600;letter-spacing:-.01em}
+.sec-head .pin{font-family:var(--mono);font-size:.75rem;color:var(--copper)}
+/* pin metni CSS ile üretilir: ATS/ekran okuyucu metin çıkarımına girmez */
+.pin::before{content:'// ' attr(data-pin)}
+
+/* ---------- hakkımda ---------- */
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.about-grid p{color:var(--ink-soft);margin-bottom:14px}
+.spec-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;font-family:var(--mono);font-size:.8rem}
+.spec-card h3{font-family:var(--disp);font-size:.95rem;margin-bottom:14px;color:var(--pcb)}
+.spec-row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.spec-row:last-child{border-bottom:none}
+.spec-row .k{color:var(--ink-soft)}
+.spec-row .v{color:var(--ink);text-align:right}
+
+/* ---------- deneyim ---------- */
+.xp{border-left:2px solid var(--line);margin-left:6px;padding-left:28px;display:flex;flex-direction:column;gap:30px}
+.xp-item{position:relative}
+.xp-item::before{content:'';position:absolute;left:-38px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:3px solid var(--pcb)}
+.xp-item.current::before{background:var(--pcb);box-shadow:0 0 0 4px rgba(30,110,82,.15)}
+.xp-date{font-family:var(--mono);font-size:.75rem;color:var(--copper)}
+.xp-item h3{font-family:var(--disp);font-size:1.15rem;margin:4px 0 2px}
+.xp-role{font-size:.9rem;color:var(--pcb);font-weight:500}
+.xp-item p{color:var(--ink-soft);font-size:.95rem;margin-top:8px;max-width:70ch}
+.xp-tags{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.xp-item .xp-tags{max-width:66ch}
+.tag{font-family:var(--mono);font-size:.7rem;background:var(--mist);border:1px solid var(--line);color:var(--ink-soft);padding:3px 9px;border-radius:4px}
+/* Deneyim → Eğitim: aralarında ayraç yok; boşluğu da bölüm arası (64px) değil, zaman çizelgesi
+   kayıtları arası (30px) ölçekte tutuyoruz ki ikisi tek bir akış gibi okunsun.
+   Yalnızca ekranda: kâğıttaki bölüm boşluklarını @media print belirliyor. */
+@media screen{
+  #deneyim{padding-bottom:32px}
+  #egitim{padding-top:0}
+}
+
+/* ---------- projeler ---------- */
+/* minmax(min(300px,100%),1fr) — duz 300px degil: sabit taban, kapsayici 300px'in altina
+   inince kolonu kucultmuyor ve sayfa yatay kayiyor (320px'lik telefon). min() ile taban
+   dar ekranda kapsayiciya uyuyor; genis ekranda auto-fill davranisi aynen suruyor. */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;transition:border-color .15s, transform .15s}
+.proj:hover{border-color:var(--pcb);transform:translateY(-3px)}
+.proj .ref{font-family:var(--mono);font-size:.7rem;color:var(--copper);margin-bottom:10px}
+.proj h3{font-family:var(--disp);font-size:1.1rem;margin-bottom:8px}
+.proj p{color:var(--ink-soft);font-size:.9rem;flex:1}
+.proj .xp-tags{margin-top:14px}
+.proj a{margin-top:14px;font-family:var(--mono);font-size:.78rem;color:var(--pcb);text-decoration:none}
+.proj a:hover{color:var(--copper)}
+.proj .links{margin-top:14px;display:flex;gap:18px;flex-wrap:wrap}
+.proj .links a{margin-top:0}
+
+/* ---------- yetkinlikler ---------- */
+.skill-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:20px}   /* min(): bkz. .proj-grid */
+.skill-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.skill-box h3{font-family:var(--mono);font-size:.8rem;color:var(--pcb);margin-bottom:12px;letter-spacing:.04em}
+.skill-box ul{list-style:none}
+.skill-box li{font-size:.88rem;color:var(--ink-soft);padding:5px 0;border-bottom:1px dashed var(--line)}
+.skill-box li:last-child{border:none}
+.skill-box li::before{content:'▸';color:var(--copper);margin-right:8px;font-size:.75rem}
+
+/* ---------- blog ---------- */
+#blog-list{display:grid;gap:16px}
+/* etiket filtresi: adresi degistirmiyor — ?etiket=X rotalari Google'a ince/yinelenen sayfa gorunurdu */
+.etiket-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.etiket-chip{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:5px 13px;cursor:pointer;transition:border-color .15s,color .15s}
+.etiket-chip:hover{border-color:var(--copper);color:var(--copper)}
+.etiket-chip[aria-pressed="true"]{background:var(--pcb);border-color:var(--pcb);color:var(--btn-ink)}
+.post-card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 24px;cursor:pointer;transition:border-color .15s}
+.post-card:hover{border-color:var(--pcb)}
+.post-card .meta{font-family:var(--mono);font-size:.72rem;color:var(--copper);margin-bottom:6px}
+.post-card h3{font-family:var(--disp);font-size:1.15rem;margin-bottom:6px}
+.post-card p{color:var(--ink-soft);font-size:.9rem}
+#post-view{display:none}
+#post-content{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:36px 40px;max-width:760px}
+#post-content h1,#post-content h2,#post-content h3{font-family:var(--disp);margin:1.2em 0 .5em;line-height:1.25}
+#post-content h1{font-size:1.8rem;margin-top:0}
+/* yazı başındaki tarih · etiket · okuma süresi satırı */
+.post-meta{font-family:var(--mono);font-size:.72rem;color:var(--copper);margin-bottom:18px}
+#post-content p{margin-bottom:1em;color:var(--prose)}
+#post-content ul,#post-content ol{margin:0 0 1em 1.4em}
+#post-content li{margin-bottom:.35em}
+#post-content code{font-family:var(--mono);font-size:.85em;background:var(--mist);padding:2px 6px;border-radius:4px}
+#post-content pre{background:var(--term-bg);color:var(--term-green);padding:18px;border-radius:8px;overflow-x:auto;margin-bottom:1em}
+#post-content pre code{background:none;color:inherit;padding:0}
+/* kod kopyala: pre'ye degil sarmalayiciya konumlaniyor, yoksa yatay kaydirmada buton kayardi */
+.kod-sar{position:relative}
+.kod-kopyala{position:absolute;top:8px;right:8px;font-family:var(--mono);font-size:.68rem;color:var(--term-dim-text);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:5px;padding:4px 9px;cursor:pointer;opacity:0;transition:opacity .15s,color .15s,border-color .15s}
+.kod-sar:hover .kod-kopyala,.kod-kopyala:focus-visible{opacity:1}
+.kod-kopyala:hover{color:var(--term-green);border-color:var(--term-green)}
+.kod-kopyala.ok{opacity:1;color:var(--term-green);border-color:var(--term-green)}
+/* dokunmatikte hover yok — buton hep gorunsun */
+@media (hover:none){.kod-kopyala{opacity:1}}
+
+/* yazi alti onceki/sonraki gecisi */
+.post-nav{display:flex;gap:14px;justify-content:space-between;max-width:760px;margin-top:22px}
+.post-nav a{flex:1;max-width:48%;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;transition:border-color .15s}
+.post-nav a:hover{border-color:var(--pcb)}
+.post-nav .yon{display:block;font-family:var(--mono);font-size:.7rem;color:var(--copper);margin-bottom:4px}
+.post-nav .ad{font-size:.88rem;line-height:1.35}
+.post-nav .sonraki{margin-left:auto;text-align:right}
+@media (max-width:600px){.post-nav{flex-direction:column}.post-nav a{max-width:none}.post-nav .sonraki{text-align:left}}
+#post-content blockquote{border-left:3px solid var(--copper);padding-left:16px;color:var(--ink-soft);margin-bottom:1em}
+/* max-height dikey (portre) fotograflar icin: sadece max-width olunca 900px'i asip
+   ekrani tek basina dolduruyorlardi. Ikisi de "en fazla" oldugu icin oran korunuyor. */
+/* Görseller lazy yükleniyor ve ölçüleri CSS'te auto: tarayıcı yer ayıramadığı için görsel
+   gelince altındaki metin aşağı zıplıyordu (okurken satır kaydırıyor). Üreteç ölçüsünü
+   okuyabildiği görsele .olculu ve --oran veriyor; genişlik baştan belli olunca yükseklik
+   orandan çıkıyor ve yer önceden ayrılıyor. Ölçüsü okunamayanda eski davranış sürüyor. */
+#post-content img{--gorsel-max-h:560px;max-width:100%;max-height:var(--gorsel-max-h);width:auto;height:auto;border-radius:8px;display:block;margin:1.2em auto}
+#post-content img.olculu{width:min(100%, calc(var(--gorsel-max-h) * var(--oran)))}
+#post-content a{color:var(--pcb)}
+/* tablo: dar ekranda kırpılmasın diye kendi içinde yatay kayıyor */
+#post-content table{display:block;overflow-x:auto;width:100%;border-collapse:collapse;margin-bottom:1em;font-size:.92rem}
+#post-content th,#post-content td{border:1px solid var(--line);padding:8px 12px;text-align:left}
+#post-content th{background:var(--mist);font-weight:600}
+.back-btn{display:inline-block;text-decoration:none;font-family:var(--mono);font-size:.82rem;color:var(--pcb);background:none;border:none;cursor:pointer;margin-bottom:18px;padding:0}
+.back-btn:hover{color:var(--copper)}
+.blog-note{font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);background:var(--mist);border:1px dashed var(--line);border-radius:8px;padding:16px}
+
+/* ---------- footer ---------- */
+footer{background:var(--mist);color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;position:relative}
+.wire-svg line[stroke="#17251F"]{stroke:var(--wire)}
+.foot-in{max-width:1080px;margin:0 auto;padding:36px 24px 26px}
+.foot-in .sec-head{margin-bottom:14px}
+.foot-in h2{font-family:var(--disp);color:var(--ink);font-size:1.35rem}
+.foot-in p{max-width:52ch;color:var(--ink-soft);margin-bottom:16px;font-size:.95rem}
+.foot-links{display:flex;gap:24px;flex-wrap:wrap;font-family:var(--mono);font-size:.85rem}
+.foot-links a{color:var(--pcb);text-decoration:none}
+.foot-links a:hover{color:var(--copper)}
+.foot-bottom{border-top:1px dashed var(--line);margin-top:22px;padding-top:14px;font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
+/* satır sarmasın; dar ekranda font viewport'a göre küçülür ki yatay taşma olmasın.
+   Bölen satırın uzunluğuna göre: en uzun sürüm ~43ch (İngilizcesi) × 0.6em ≈ 26 */
+.foot-in p.foot-egg-note{margin:18px 0 0;max-width:none;font-family:var(--mono);font-size:clamp(6px,calc((100vw - 48px)/26),.72rem);color:var(--ink-soft);opacity:.85;white-space:nowrap}
+
+/* ---------- easter eggs ---------- */
+.easter-egg-wrap{position:relative;display:inline-flex;align-items:center;max-width:100%}
+.wire-svg{width:32px;height:16px;flex-shrink:0}
+.foot-text{position:relative;margin:0 8px;white-space:nowrap}
+.arc-over-text{position:absolute;top:50%;left:0;width:100%;height:24px;transform:translateY(-50%);pointer-events:none;overflow:visible}
+.arc-path{opacity:0}
+@media (hover:hover){footer:hover .arc-path{animation:arcFlash 1s forwards}}
+footer.sparking .arc-path{animation:arcFlash 1s forwards}
+@keyframes arcFlash{
+  0%{opacity:0}
+  5%,15%,25%,45%,65%,85%{opacity:1;filter:drop-shadow(0 0 3px #0ff) drop-shadow(0 0 6px #0ff)}
+  10%,20%,35%,55%,75%,95%{opacity:0}
+  100%{opacity:0}
+}
+.arc-path-2{opacity:0}
+@media (hover:hover){footer:hover .arc-path-2{animation:arcFlash2 1s forwards}}
+footer.sparking .arc-path-2{animation:arcFlash2 1s forwards}
+@keyframes arcFlash2{
+  0%{opacity:0}
+  8%,18%,38%,58%,78%,92%{opacity:1;filter:drop-shadow(0 0 2px #fff)}
+  12%,28%,48%,68%,88%,98%{opacity:0}
+  100%{opacity:0}
+}
+.wire-glow{opacity:0}
+@media (hover:hover){footer:hover .wire-glow{animation:wireFlash 1s forwards}}
+footer.sparking .wire-glow{animation:wireFlash 1s forwards}
+@keyframes wireFlash{0%,100%{opacity:0} 5%,95%{opacity:1;filter:drop-shadow(0 0 4px #0ff)}}
+@media (max-width:480px){.foot-text{white-space:normal}}
+/* min-width:0 — grid hücresinin otomatik alt sınırı min-content: 'login <isim>' ile prompt uzayınca
+   terminal hücreyi genişletiyor, telefonda sayfaya yatay kaydırma geliyordu. Taşan içerik artık
+   .term-body içinde kayıyor. */
+.term-wrap{position:relative;align-self:start;min-width:0;margin-top:35px} /* 35px = eyebrow yüksekliği + boşluğu; terminal üstü h1 ile hizalanır */
+.term-bug{position:absolute;left:0;top:0;font-size:1.5rem;opacity:0;z-index:10;pointer-events:none;transform:rotate(180deg)}
+@keyframes bugEat{0%,100%{margin-top:0}50%{margin-top:-6px}}
+.term-bug.eating{animation:bugEat 0.25s infinite}
+
+@media (max-width:840px){
+  header{grid-template-columns:1fr;padding-top:48px}
+  h1 br{display:none}
+  body > nav{transition:transform .3s ease}
+  body > nav.nav-hidden{transform:translateY(-100%)}
+  h1{font-size:clamp(1.9rem,7.5vw,2.6rem)}
+  .term-wrap{margin-top:0}
+  .term-body{font-size:.7rem;min-height:185px;max-height:185px}
+  .about-grid{grid-template-columns:1fr}
+  .nav-links{gap:14px}
+  #post-content{padding:24px 20px}
+  .bg-circuit{opacity:.55}
+}
+/* Dar ekranda menü logonun yanına sıkışıyordu: 375px'te dokuz bağlantıya kalan yer 200px,
+   şerit altı satıra sarıp yapışkan nav ekranın %29'unu yiyordu. Logo kendi satırında kalsın,
+   bağlantılar tam genişliği kullansın — aynı menü, altı satır yerine üç (239px → 156px).
+   Sınır 600px, ölçümle: bunun üstünde bağlantılar logonun yanında zaten daha kısa duruyor,
+   erken uygularsak logo satırı boşuna yer alıyor. Değiştirirsen 320/375/480/640'ta ölç. */
+@media (max-width:600px){
+  .nav-in{flex-wrap:wrap;gap:10px 16px}
+  .nav-links{flex-basis:100%}
+}
+/* ---------- yazdırma: sayfanın kendisi özgeçmiş olarak diziliyor ----------
+   Ayrı bir CV dosyası tutulmuyor; "CV indir" düğmesi window.print() çağırıyor.
+   Böylece CV siteyle birlikte güncelleniyor, ikisi ayrışmıyor.
+
+   Hedef, özgeçmiş ayrıştırıcılarının (ATS) düzgün okuyabildiği bir çıktı. Bunun için:
+   - TEK KOLON. Çok kolonlu düzende ayrıştırıcı metni satır satır soldan sağa okuyup
+     iki kolonu birbirine karıştırıyor; CV'nin en sık bozulma sebebi bu.
+   - Rozet/etiket kutucukları düz virgüllü listeye dönüyor (kutular ayrı ayrı kelime sanılıyor).
+   - Bölüm başlıkları ("Deneyim", "Eğitim", "Yetkinlikler") ayrıştırıcının aradığı
+     standart adlarla ve gerçek <h2> olarak duruyor.
+   - Süs (devre izi, terminal, zaman çizelgesi noktaları, kart çerçeveleri) ve tekrar eden
+     bilgi (datasheet kartı, footer iletişim) kâğıda gitmiyor. */
+.print-only{display:none}
+.print-head{display:none}
+@media print{
+  .print-only{display:block}
+  .sec-head.print-only{display:flex}
+  /* koyu tema seçili olsa bile kâğıda açık palet basılsın — [data-theme="dark"] üzerine yazıyor */
+  :root,[data-theme="dark"]{
+    --paper:#fff; --ink:#000; --ink-soft:#333; --prose:#000;
+    --pcb:#14503c; --copper:#7a4a1f; --line:#bbb; --card:#fff; --mist:#f2f2f2;
+  }
+  @page{margin:14mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.45}
+
+  /* ekrana ait olan her şey: gezinme, dekor, terminal, blog, easter egg'ler */
+  nav,.bg-circuit,.sq-divider,.term-wrap,.hero-cta,#blog,.kesif-rozet,
+  .kutlama-overlay,.ufo-alan,.sec-head .pin,.etiket-bar,.kod-kopyala,.post-nav,
+  /* unvanı print-head zaten yazıyor, hero'daki eyebrow tekrar olurdu */
+  .eyebrow,
+  /* datasheet kartı: ad/konum/rol künyeyi, diller/sistem/MCU ise Yetkinlikler'i tekrar ediyor.
+     Tekrar eden bilgi ATS'te hem yer harcıyor hem eşleştirmeyi bulandırıyor. */
+  .spec-card,
+  /* iletişim künyede zaten var; footer'daki tekrar + easter egg metni kâğıda gitmesin */
+  footer{display:none !important}
+
+  /* ---- künye: sayfanın en üstünde, ad → unvan → iletişim sırasıyla (ATS bu sırayı bekliyor) ---- */
+  .print-head{display:block;border-bottom:1.5pt solid #000;padding:0 0 8px;margin-bottom:2px}
+  .print-head h2{font-family:var(--disp);font-size:20pt;line-height:1.1;color:#000}
+  .print-role{font-size:11pt;color:#000;margin-top:1px}
+  .print-contact{font-size:9pt;color:#000;margin-top:5px;line-height:1.5}
+
+  /* ---- TEK KOLON: ATS'in metni karıştırmaması için en kritik kural ---- */
+  header{display:block;padding:10px 0 0;max-width:none}
+  .about-grid,.proj-grid,.skill-cols{display:block}
+  section{padding:9px 0;max-width:none;break-inside:auto}
+
+  /* ---- bölüm başlıkları: ayrıştırıcının tanıdığı düz, belirgin başlıklar ---- */
+  .sec-head{margin-bottom:7px;border-bottom:.5pt solid #999;padding-bottom:2px;break-after:avoid}
+  .sec-head h2{font-family:var(--disp);font-size:11.5pt;text-transform:uppercase;letter-spacing:.04em;color:#000}
+  h1,h2,h3{break-after:avoid}
+
+  /* özet cümlesi: kâğıtta afiş değil, normal bir paragraf olmalı */
+  h1{font-size:11pt;font-weight:600;line-height:1.4;margin-bottom:3px}
+  h1 br{display:none}
+  h1 span{color:#000}
+  .hero-sub{font-size:10pt;max-width:none;margin-top:0}
+  #hakkimda p{margin-bottom:.5em}
+
+  /* ---- deneyim: zaman çizelgesi süsü kalksın, kayıtlar düz aksın ---- */
+  .xp{border-left:none;margin-left:0;padding-left:0;gap:11px}
+  .xp-item::before{display:none}
+  .xp-item{break-inside:avoid}
+  .xp-date{font-size:9pt;color:#000}
+  .xp-item h3{font-size:11pt;margin:1px 0}
+  .xp-role{font-size:10pt;color:#000;font-weight:600}
+  .xp-item p{font-size:9.5pt;margin-top:3px;max-width:none;color:#000}
+
+  /* ---- projeler / eğitimler: kart görünümü değil, düz kayıtlar ---- */
+  .proj{background:none;border:none;box-shadow:none;border-radius:0;padding:0;margin-bottom:11px;break-inside:avoid;display:block}
+  .proj .ref{font-size:8.5pt;color:#000;margin-bottom:2px}
+  .proj h3{font-size:11pt;margin-bottom:2px}
+  .proj p{font-size:9.5pt;color:#000}
+  .proj a{display:inline;margin-top:0;font-size:9pt;color:#000}
+  .proj .links{margin-top:2px;gap:14px}
+
+  /* ---- etiketler: kutucuklar ayrı ayrı kelime sanılıyor, virgüllü tek satıra çeviriyoruz.
+     Ayraç HEM virgülle HEM de gerçek bir boşlukla veriliyor: virgül CSS üretilmiş içerik
+     (::after) ve bazı PDF metin çıkarıcıları onu atlıyor; margin ise fiziksel boşluk
+     bıraktığı için çıkarıcı kelimeleri her hâlükârda ayırabiliyor. ---- */
+  .xp-tags{display:block;margin-top:3px;max-width:none}
+  .tag{display:inline-block;background:none;border:none;padding:0;border-radius:0;font-size:9pt;color:#000}
+  /* ---- yetkinlikler: "BAŞLIK: a, b, c" — ATS'in en rahat okuduğu beceri biçimi ---- */
+  .skill-box{background:none;border:none;padding:0;margin-bottom:3px;break-inside:avoid}
+  .skill-box h3{display:inline-block;font-size:9.5pt;color:#000;margin:0}
+  .skill-box ul{display:inline;margin:0}
+  .skill-box li{display:inline-block;border:none;padding:0;font-size:9.5pt;color:#000}
+  .skill-box li::before{content:none}
+
+  /* Ayraçlar normalde beforeprint'te GERÇEK metin düğümü olarak ekleniyor (aşağıdaki
+     cvAyraclariEkle). Aşağıdaki kurallar yalnızca o çalışmadıysa (body'de .ayrac-var yoksa)
+     devreye giren yedek: CSS ::after kâğıda basılıyor ama üretilmiş içerik olduğu için
+     bazı PDF metin çıkarıcıları atlayabiliyor. İkisi aynı anda uygulanmıyor — çift virgül olmaz. */
+  body:not(.ayrac-var) .tag{margin-right:.32em}
+  body:not(.ayrac-var) .tag:not(:last-child)::after{content:','}
+  body:not(.ayrac-var) .skill-box h3{margin-right:.35em}
+  body:not(.ayrac-var) .skill-box h3::after{content:':'}
+  body:not(.ayrac-var) .skill-box li{margin-right:.32em}
+  body:not(.ayrac-var) .skill-box li:not(:last-child)::after{content:','}
+
+  /* ---- linkler: adres metnin yanına yazılıyor, yoksa kâğıtta tıklanamayan bir metin kalıyor ---- */
+  a{color:#000;text-decoration:none}
+  #projeler a[href^="http"]::after,#seminerler a[href^="http"]::after,#hobi a[href^="http"]::after{
+    content:' — ' attr(href);font-size:8.5pt;color:#000;word-break:break-all;
+  }
+  /* tek istisna: Pinterest pano adresi yüzde-kodlu ve üç satır sürüyor, CV'yi çöplüyor */
+  #hobi a[href*="pinterest"]::after{content:none}
+
+  p,li{orphans:2;widows:2}
+}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .cursor{animation:none}
+  .btn:hover,.proj:hover{transform:none}
+  .bg-circuit .pulses{display:none}
+  .sq-divider .pulse{display:none}
+  .term-bug{transition:none}
+  .terminal.disco{animation:none}
+  .kutlama-kart{animation:none}
+}
+/* index.html'de #post-view baslangicta gizli (SPA aciyordu); burada tek gorunum o */
+#post-view{display:block}
+/* ust menuden sonra yazinin ustunde bu kadar bosluk yeter — ana sayfadaki hero yok */
+#blog{padding-top:40px}
+</style>
+<meta name="theme-color" content="#F7F8F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1712" media="(prefers-color-scheme: dark)">
+<script>
+/* koyu mod: kayitli tercih yoksa sistem tercihi; body cizilmeden uygulanir (flash onlemi) */
+(function(){
+  const t = localStorage.getItem('tema');
+  if(t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches))
+    document.documentElement.dataset.theme = 'dark';
+})();
+</script>
+<script>
+window.goatcounter = { path: function(p){ return location.pathname + location.search + location.hash } };
+</script>
+<script data-goatcounter="https://cemalkor.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Sectors Were Open: Finding a Hole While Closing One","description":"The hole we went to close was ours; the one I found on the way back was someone else\u0027s. 1,880 devices in three days, a job started without reading the paperwork, and a hotel key card I tapped with my phone out of curiosity on checkout morning.","datePublished":"2026-08-22","dateModified":"2026-08-22","inLanguage":"en","keywords":"NFC, Security, Field","url":"https://cemalkor.com.tr/blog/sektorler-acikti/en/","mainEntityOfPage":{"@type":"WebPage","@id":"https://cemalkor.com.tr/blog/sektorler-acikti/en/"},"author":{"@id":"https://cemalkor.com.tr/#cemalkor"},"publisher":{"@id":"https://cemalkor.com.tr/#cemalkor"},"image":"https://cemalkor.com.tr/og.png"}</script>
+</head>
+<body>
+
+<svg class="bg-circuit" aria-hidden="true" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <g class="traces">
+    <!-- sol bölge: yeşil katman -->
+    <path d="M-20,140 H180 L230,190 V250 L180,300 H60"/>
+    <path d="M-20,350 H160 L210,400 V440"/>
+    <path d="M-20,470 H100 L150,520 V560 L200,610 H240"/>
+    <path d="M-20,690 H90 L140,740 H230"/>
+    <path d="M60,920 V860 L110,810 H240"/>
+    <!-- sol bölge: bakır katman -->
+    <path class="cu" d="M240,-20 V60 L190,110 H70"/>
+    <path class="cu" d="M-20,190 H120 L170,240 H250"/>
+    <path class="cu" d="M-20,240 H60 L110,290 V420"/>
+    <path class="cu" d="M60,440 V760"/>
+    <path class="cu" d="M-20,790 H150 L200,840 V920"/>
+    <!-- sağ bölge: yeşil katman -->
+    <path d="M1580,-20 V30 L1530,80 H1440"/>
+    <path d="M1620,220 H1480 L1430,170 V130"/>
+    <path d="M1620,380 H1470 L1420,430 V490"/>
+    <path d="M1620,560 H1440 L1390,510 V470"/>
+    <path d="M1420,920 V820 L1470,770 H1560"/>
+    <!-- sağ bölge: bakır katman -->
+    <path class="cu" d="M1520,-20 V60 L1470,110 H1380"/>
+    <path class="cu" d="M1620,320 H1500 L1450,270 V220"/>
+    <path class="cu" d="M1560,350 V640"/>
+    <path class="cu" d="M1620,700 H1490 L1440,750 H1370"/>
+    <path class="cu" d="M1620,880 H1520 L1470,830 V800"/>
+    <!-- via'lar (iz uçları) -->
+    <circle cx="60" cy="300" r="4.5"/><circle cx="210" cy="440" r="4.5"/><circle cx="240" cy="610" r="4.5"/>
+    <circle cx="230" cy="740" r="4.5"/><circle cx="240" cy="810" r="4.5"/>
+    <circle class="cu" cx="70" cy="110" r="4.5"/><circle class="cu" cx="250" cy="240" r="4.5"/>
+    <circle class="cu" cx="110" cy="420" r="4.5"/><circle class="cu" cx="60" cy="440" r="4.5"/><circle class="cu" cx="60" cy="760" r="4.5"/>
+    <circle cx="1440" cy="80" r="4.5"/><circle cx="1430" cy="130" r="4.5"/><circle cx="1420" cy="490" r="4.5"/>
+    <circle cx="1390" cy="470" r="4.5"/><circle cx="1560" cy="770" r="4.5"/>
+    <circle class="cu" cx="1380" cy="110" r="4.5"/><circle class="cu" cx="1450" cy="220" r="4.5"/><circle class="cu" cx="1560" cy="350" r="4.5"/>
+    <circle class="cu" cx="1560" cy="640" r="4.5"/><circle class="cu" cx="1370" cy="750" r="4.5"/><circle class="cu" cx="1470" cy="800" r="4.5"/>
+    <!-- via stitching (dolu pad'ler) -->
+    <circle class="pad" cx="100" cy="730" r="2.5"/><circle class="pad" cx="120" cy="60" r="2.5"/>
+    <circle class="pad" cx="1580" cy="300" r="2.5"/><circle class="pad" cx="1500" cy="560" r="2.5"/>
+  </g>
+  <g class="pulses">
+    <path pathLength="1000" style="animation-duration:11s" d="M-20,140 H180 L230,190 V250 L180,300 H60"/>
+    <path pathLength="1000" style="animation-duration:13.5s;animation-delay:-4s" d="M-20,350 H160 L210,400 V440"/>
+    <path pathLength="1000" style="animation-duration:12.5s;animation-delay:-10s" d="M-20,470 H100 L150,520 V560 L200,610 H240"/>
+    <path pathLength="1000" style="animation-duration:12s;animation-delay:-6.5s" d="M-20,690 H90 L140,740 H230"/>
+    <path pathLength="1000" style="animation-duration:9.5s;animation-delay:-2.5s" d="M60,920 V860 L110,810 H240"/>
+    <path class="cu" pathLength="1000" style="animation-duration:9.5s;animation-delay:-2s" d="M240,-20 V60 L190,110 H70"/>
+    <path class="cu" pathLength="1000" style="animation-duration:8.5s;animation-delay:-1.5s" d="M-20,190 H120 L170,240 H250"/>
+    <path class="cu" pathLength="1000" style="animation-duration:14s;animation-delay:-7.5s" d="M-20,240 H60 L110,290 V420"/>
+    <path class="cu" pathLength="1000" style="animation-duration:10.5s;animation-delay:-3s" d="M60,440 V760"/>
+    <path class="cu" pathLength="1000" style="animation-duration:10s;animation-delay:-4.5s" d="M-20,790 H150 L200,840 V920"/>
+    <path pathLength="1000" style="animation-duration:10s;animation-delay:-6s" d="M1580,-20 V30 L1530,80 H1440"/>
+    <path pathLength="1000" style="animation-duration:14s;animation-delay:-5s" d="M1620,220 H1480 L1430,170 V130"/>
+    <path pathLength="1000" style="animation-duration:13s;animation-delay:-4s" d="M1620,380 H1470 L1420,430 V490"/>
+    <path pathLength="1000" style="animation-duration:11.5s;animation-delay:-8s" d="M1620,560 H1440 L1390,510 V470"/>
+    <path pathLength="1000" style="animation-duration:8.5s;animation-delay:-3.5s" d="M1420,920 V820 L1470,770 H1560"/>
+    <path class="cu" pathLength="1000" style="animation-duration:15s;animation-delay:-7s" d="M1520,-20 V60 L1470,110 H1380"/>
+    <path class="cu" pathLength="1000" style="animation-duration:12s;animation-delay:-5.5s" d="M1620,320 H1500 L1450,270 V220"/>
+    <path class="cu" pathLength="1000" style="animation-duration:9.5s;animation-delay:-2s" d="M1560,350 V640"/>
+    <path class="cu" pathLength="1000" style="animation-duration:9s;animation-delay:-8s" d="M1620,700 H1490 L1440,750 H1370"/>
+    <path class="cu" pathLength="1000" style="animation-duration:10.5s;animation-delay:-1s" d="M1620,880 H1520 L1470,830 V800"/>
+  </g>
+</svg>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="/en/">cemal<b>@</b>kor:~$</a>
+    <div class="nav-links">
+      <a href="/en/#hakkimda" data-i18n="nav.about">About</a>
+      <a href="/en/#deneyim" data-i18n="nav.xp">Experience</a>
+      <a href="/en/#egitim" data-i18n="nav.edudeg">Education</a>
+      <a href="/en/#projeler" data-i18n="nav.proj">Projects</a>
+      <a href="/en/#yetkinlikler" data-i18n="nav.skills">Skills</a>
+      <a href="/en/#seminerler" data-i18n="nav.edu">Workshops</a>
+      <a href="/en/#hobi" data-i18n="nav.hobby">Hobby</a>
+      <a href="/en/#blog">Blog</a>
+      <a href="/en/#iletisim" data-i18n="nav.contact">Contact</a>
+      <button id="lang-btn" class="lang-btn" aria-label="Türkçe / English">TR</button>
+      <button id="tema-btn" class="lang-btn" aria-label="Koyu / açık tema">☾</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section id="blog">
+  <div id="post-view">
+    <a class="back-btn" href="/en/#blog">← All posts</a>
+    <article id="post-content">
+<div class="post-meta">2026-08-22 · NFC · Security · Field · 9 min read</div>
+<h1>The Sectors Were Open: Finding a Hole While Closing One</h1>
+<p>I ended the last post like this: &quot;Those 1,900 devices are in another city; next week we'll go there and update them on site.&quot;</p>
+<p>We went last week. We updated 1,880 devices in three days. And on the way back I had something with me I hadn't expected: someone else's security hole.</p>
+<h2>The room number in ballpoint</h2>
+<p>We stayed at an institution's guesthouse in the city. While we were checking in, I noticed the receptionist creating a new card for us on the reader on their desk — I recognised the device, I work with one like it.</p>
+<p>As we took our cards and headed for the rooms, we noticed a room number written in ballpoint on my colleague's card. It wasn't the room he'd been given. The receptionist saw us glance at each other and said, &quot;don't mind that number, your rooms are different.&quot; We didn't mind it.</p>
+<p>It occurred to me afterwards: if you drop that card, whoever finds it also learns which door it opens. A guest had probably written it for their own convenience. I didn't dwell on it at the time either — my head was already on the next day. Back then I thought it was the least important part of the story.</p>
+<p>There was something I liked at the door of the room: the lock was a smart lock from a well-known, good brand. I badged in, went inside, and fell asleep thinking about the devices I'd be updating in the morning.</p>
+<h2>The day we didn't look at the paper</h2>
+<p>In the morning we went to the city's water and sewerage authority. After a short chat with the department head who'd be handling us, they assigned one of their staff to us. They also handed us a small piece of paper: the names of the construction firms and the number of devices at each, written by hand.</p>
+<p>We didn't look at the paper. We wanted to start and finish as fast as possible.</p>
+<p>Here's what was lucky for us: none of the devices had been installed in homes yet. All 2,900 were still in cartons, waiting either in the construction firms' storage or in the authority's warehouse. We weren't going to be going door to door.</p>
+<p>At the first site they set aside an office for us. While I was setting up, the firm's people brought in the first carton. I took a device out of it and turned on its Bluetooth.</p>
+<p>The device was on the current version.</p>
+<p>All three of us were delighted; in our heads half the job was already done. To be safe we opened the other cartons too and tested one device from each — all current. Then we looked at the paper. There were 1,026 devices at this site, and the total at the bottom of the page was 2,900-odd.</p>
+<p>Those 1,026 devices were the ones I wrote about in the last post. The ones I'd updated over FUOTA at the office without breaking their seals. That day I hadn't opened a single one of their boxes; now the same devices were out of the carton and in my hand, and I was looking at my own work. It was a strange feeling.</p>
+<p>But that's where the joy ended. 1,026 of the total were already done, and the remaining 1,880 were exactly the batch we had come to update. The job hadn't shrunk by half; it was what it had always been. There was no bad news — there just wasn't any good news either.</p>
+<h2>680 and 1,200</h2>
+<p>We moved on to the second firm's site. The first job, again, was to open one of the cartons and run a version test.</p>
+<p>This batch was not current.</p>
+<p>Three of us, from midday until evening, finished the 680 devices there.</p>
+<p>The next day we went to the authority's warehouse; the remaining 1,200 devices were there. They gave us an office again and brought the cartons right to us. That day we updated 750 devices and then stopped — we wanted to see the city too, and we spent the evening walking around. We finished the remaining 450 before noon on the last day.</p>
+<h2>The best part of the job wasn't at a desk</h2>
+<p>While we were working at the second site someone from the firm came by, introduced to us as one of their IT people. I learned later that he was actually there temporarily, helping out his relatives' company. I can't give his name because I didn't ask his permission, but he was both very engaged and genuinely knowledgeable on the software side.</p>
+<p>While I updated devices I told him about our modules and the platform our company builds. He told me about the ERP system he had written himself for the construction industry. When the work was done he wanted to show me; we went over to his office. Honestly, I hadn't thought an ERP could be that tidy and that fast.</p>
+<p>Something similar happened at the warehouse. The conversations with the authority's staff showed me how hard the field really is, and out of those same conversations I took notes on how I could improve the device. This happens to me on every field trip: the person who knows your product best is the one who picks it up every day.</p>
+<h2>The sectors were open</h2>
+<p>On the last day we were checking out of the guesthouse. While I waited for my teammates to come down from their rooms, room card in hand, that lock came back to mind.</p>
+<p>What did this company use for cards, I wonder?</p>
+<p>I got my phone out, opened NFC Tools and tapped the card: MIFARE Classic 1k. The same card I use all the time.</p>
+<p>Then, out of habit, I tried to read the sectors. On this card every sector is locked with a key, and the card leaves the factory with a default key everyone knows; whoever commissions the system is supposed to wipe that key during installation and write their own. In my own work I don't skip that step. So I already knew how it would go: the app wouldn't get the key, it would throw an error and give up.</p>
+<p>I opened the read page and held the card up to the phone.</p>
+<p>Every sector was sitting there in front of me.</p>
+<p>I couldn't believe it and tried again. Same result.</p>
+<p>Because NFC Tools is not a cracking tool. It doesn't break ciphers, it doesn't do cryptography; it tries the known default keys one after another, and that's it. If one works, it means exactly one thing: the keys on that card had never been changed. The card was sitting there exactly as it left the factory.</p>
+<p>Don't get me wrong, I don't want to overstate this: what I saw was that I <strong>could read</strong> that card. I didn't try to open anyone else's door, and I didn't want to. But in this situation there is no serious barrier between reading and writing; if the key is still the default, the sector is open to writing too.</p>
+<p>So there is no cipher that got broken here. There is a door that was never locked. The difference matters: the first takes an attack, knowledge, equipment, time. For the second, having a phone in your hand is enough.</p>
+<p>What really bothered me wasn't my own room. A lot of public servants were staying at that guesthouse, some of them from law enforcement. Once you start thinking about what is behind those doors, this stops being about someone going through a suitcase very quickly.</p>
+<h2>In the lobby</h2>
+<p>I closed the app. I didn't save a single line of what it had read; the first thing that came to mind was &quot;leave this here&quot;.</p>
+<p>Then I left my suitcase in the lobby and went to reception.</p>
+<p>I explained it. He had understood that I'd tapped the card with my phone, but what that meant hadn't landed. I held out the phone, tapped the card again, and turned the screen towards him. His expression changed. He said he would tell his superiors.</p>
+<p>While I waited for my teammates to come down, I sat in the lobby and wrote the first lines of the email I would send to the lock company. Then we checked out and went to the warehouse, finished the remaining devices before noon, counted the cartons and handed them over. In the evening we walked around a bit again. On the drive back to Ankara the only thing the team talked about was new projects.</p>
+<p>But that email stayed on my mind. I still don't know exactly where the fault lies — the team that did the installation may have skipped that step, or the system may not force you to change the default key. Both come out at the same door: tell the manufacturer. The email has gone, and there's no reply yet. Then again, not much time has passed.</p>
+<p>I'm not writing the company's name or the city here either. That door is still that door.</p>
+<h2>What I took away</h2>
+<p>For three days we picked up 1,880 devices one by one to close a hole in our own product. And every night I slept in a room whose door I opened with a card.</p>
+<p>Security is more often a process problem than a technology problem. The lock can be solid, the card can be trustworthy, the software can be flawless. But if a default setting is left forgotten at any link in the chain, the whole system stays only as secure as that link.</p>
+<p>It's no different in our own work. On one side we're working hard to update devices without opening the box; on the other, a single field left unfilled during installation can make the entire security model meaningless.</p>
+<p>But the thing that stayed with me from this story isn't the vulnerability.</p>
+<p>Nobody asked me to look at that card. I was just curious. That is what I had been doing for three days anyway: opening a carton to check a version, wanting to see how an ERP was written, asking the person in the warehouse how the device behaves in the field. All of them are different shapes of the same reflex.</p>
+<p>For me, R&amp;D means genuinely trying to understand how the thing in your hand works, before it means building something new.</p>
+<p>Sometimes you find out a device's firmware version.</p>
+<p>Sometimes you find out the door is open.</p>
+</article>
+    <nav class="post-nav"><a class="post-nav-link onceki" href="/blog/fuota-kurtarma-operasyonu/en/"><span class="yon">← Previous post</span><span class="ad">Without Breaking the Seal: Closing a Security Hole with FUOTA</span></a></nav>
+  </div>
+</section>
+</main>
+
+<footer id="iletisim">
+
+  <div class="foot-in">
+    <div class="sec-head"><h2 data-i18n="foot.h2">Contact</h2><span class="pin" aria-hidden="true" data-pin="contact.cfg"></span></div>
+    <p data-i18n="foot.p">If you'd like to talk smart meters, low-power IoT or embedded systems, feel free to reach out.</p>
+    <div class="foot-links">
+      <a href="mailto:cemalkor94@gmail.com">cemalkor94@gmail.com</a>
+      <a href="https://www.linkedin.com/in/cemalkor/" target="_blank" rel="me noopener">LinkedIn</a>
+      <a href="https://github.com/cemalkor" target="_blank" rel="me noopener">GitHub</a>
+      <a href="https://www.instagram.com/cemalkor" target="_blank" rel="me noopener">Instagram</a>
+      <!-- href'i applyLang() dile göre ayarlıyor -->
+      <a id="rss-link" href="/feed.en.xml">RSS</a>
+    </div>
+    <p class="foot-egg-note" data-i18n="foot.egg">// TODO: hide the easter eggs on this site!</p>
+    <div class="foot-bottom">
+      <span class="easter-egg-wrap">
+        <svg class="wire-svg" viewBox="0 0 32 16" aria-hidden="true">
+          <line x1="0" y1="8" x2="22" y2="8" stroke="#17251F" stroke-width="6" stroke-linecap="round"/>
+          <line x1="22" y1="8" x2="30" y2="8" stroke="#B87333" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="30" cy="8" r="1.5" fill="#fff" class="wire-glow"/>
+        </svg>
+        <span class="foot-text">
+          © <span id="yil"></span> Cemal Kör · <span data-i18n="foot.rights">All rights reserved.</span>
+          <svg class="arc-over-text" viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true">
+            <path class="arc-path" d="M 0 12 L 10 5 L 20 18 L 30 8 L 45 15 L 60 4 L 75 20 L 90 9 L 100 12" fill="none" stroke="#0ff" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+            <path class="arc-path-2" d="M 0 12 L 15 17 L 25 6 L 40 19 L 55 5 L 70 16 L 85 7 L 100 12" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+          </svg>
+        </span>
+        <svg class="wire-svg" viewBox="0 0 32 16" aria-hidden="true">
+          <line x1="32" y1="8" x2="10" y2="8" stroke="#17251F" stroke-width="6" stroke-linecap="round"/>
+          <line x1="10" y1="8" x2="2" y2="8" stroke="#B87333" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="2" cy="8" r="1.5" fill="#fff" class="wire-glow"/>
+        </svg>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yil').textContent = new Date().getFullYear();
+/* footer kivilcimi: masaustunde CSS :hover hallediyor, mobilde dokunusla tetikleniyor.
+   Ana sayfadaki surumden farki, kesif rozeti sayaci burada yok. */
+const footEl = document.querySelector('footer');
+footEl.addEventListener('touchstart', () => {
+  if(footEl.classList.contains('sparking')) return;
+  footEl.classList.add('sparking');
+  setTimeout(() => footEl.classList.remove('sparking'), 1200);
+}, {passive:true});
+
+/* tema, dil, menu ve kod kopyalama — ana sayfadaki karsiliklarinin sade hali */
+document.getElementById('tema-btn').addEventListener('click', ()=>{
+  const koyu = document.documentElement.dataset.theme === 'dark';
+  if(koyu) delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = 'dark';
+  localStorage.setItem('tema', koyu ? 'light' : 'dark');
+});
+/* dil dugmesi: yazinin oteki dildeki surumune git, tercihi de kaydet ki ana sayfa uysun */
+document.getElementById('lang-btn').addEventListener('click', ()=>{
+  localStorage.setItem('lang', 'tr');
+  location.href = '/blog/sektorler-acikti/';
+});
+/* mobilde asagi kaydirirken menu gizlensin — ana sayfadakiyle ayni davranis */
+const navEl = document.querySelector('body > nav');
+const navMobil = matchMedia('(max-width:840px)');
+let sonScrollY = window.scrollY;
+/* Telefonda sayfa, kullanici kaydirmadan da birkac piksel oynuyor (adres cubugunun
+   toplanmasi, odak degisimi). Nav bu oynamalarda kendiliginden acilip kapaniyordu:
+   esigin altindaki fark kaydirma sayilmiyor. sonScrollY esik altinda guncellenmiyor ki
+   yavas kaydirmada fark birikip esigi yine gecsin. Ana sayfadakiyle ayni davranis. */
+const NAV_ESIK = 12;
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if(Math.abs(y - sonScrollY) < NAV_ESIK) return;
+  if(navMobil.matches && y > sonScrollY && y > 80) navEl.classList.add('nav-hidden');
+  else navEl.classList.remove('nav-hidden');
+  sonScrollY = y;
+}, {passive:true});
+document.querySelectorAll('#post-content pre').forEach(pre => {
+  const sar = document.createElement('div');
+  sar.className = 'kod-sar';
+  pre.parentNode.insertBefore(sar, pre);
+  sar.appendChild(pre);
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'kod-kopyala';
+  btn.textContent = 'copy';
+  btn.addEventListener('click', async () => {
+    let oldu = false;
+    try{ await navigator.clipboard.writeText(pre.innerText); oldu = true; }catch(e){}
+    btn.textContent = oldu ? 'copied ✓' : 'copy failed';
+    btn.classList.toggle('ok', oldu);
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('ok'); }, 1600);
+  });
+  sar.appendChild(btn);
+});
+</script>
+</body>
+</html>
