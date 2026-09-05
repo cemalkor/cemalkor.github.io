@@ -1449,7 +1449,7 @@ function klavyeyiKapat(){
 /* Terminalden tetiklenen egg'ler. KESIF_EGGLER'den ayrı bir liste: oradaki id'ler konami ve
    footer kıvılcımı gibi komutla çalışmayan egg'leri de kapsıyor, burada yalnızca komutlar var.
    'rm' burada yok — sadece -rf ile egg oluyor, klavyeyi rmPanik içinde kapatıyoruz. */
-const EGG_KOMUTLARI = new Set(['disco', 'bug', 'scan', 'matrix', 'beam', '42', 'exit']);
+const EGG_KOMUTLARI = new Set(['disco', 'bug', 'scan', 'matrix', 'beam', '42', 'exit', '8008135']);
 
 function komutCalistir(ham){
   const girdi = ham.trim();
@@ -1591,6 +1591,10 @@ function komutCalistir(ham){
     case 'towel':
       satirYaz(`<span class="ok">🧻</span> <span class="val">${en ? 'A towel is the most massively useful thing an interstellar hitchhiker can carry.' : 'Bir havlu, yıldızlararası otostopçunun taşıyabileceği en kullanışlı şeydir.'}</span>`);
       satirYaz(`<span class="t">${en ? "Status: he knows where his towel is." : 'Durum: Havlusunun nerede olduğunu biliyor.'}</span>`);
+      break;
+    /* help'te de keşif sayacında da bilerek yok — bunu yazan neyi yazdığını biliyor */
+    case '8008135':
+      hesapMakinesi();
       break;
     default:
       satirYaz(`<span class="val">bash: ${kacir(hamIlk)}: ${en ? 'command not found' : 'komut bulunamadı'}</span> <span class="t">${en ? "(try 'help')" : "('help' yazmayı dene)"}</span>`);
@@ -1789,6 +1793,50 @@ function derinDusunce(){
     islemde = false;
     kesifBildir('cevap');
   }, t + 500);
+}
+
+/* ---------- gizli egg: 8008135 — hesap makinesini ters çevirince okunan sayı ----------
+   Bu tek egg 'help' listesinde ve keşif sayacında (KESIF_EGGLER) bilerek yok: sayacın
+   "10/10 buldun" satırı bunu da sayarsa kimse tamamlayamaz, ayrıca bulunması gereken
+   bir şey değil — bilen zaten yazıyor. Kareler yeni satır olarak akmıyor, aynı <span>'in
+   içeriği yerinde değişiyor; yoksa animasyon değil bir yığın alt alta satır olurdu. */
+function hesapMakinesi(){
+  const en = lang === 'en';
+  /* Üstteki iki çizgi hareket izi (çizgi romandaki gibi): iki iz de savrulma yönüne
+     yatıyor. İzin sütunu yönüne bağlı: '\' karakterinin alt ucu sağda kaldığı için
+     parantezin 1 sütun SOLUNA, '/' inki solda kaldığı için 1 sütun SAĞINA konuyor —
+     ancak böyle uçları parantezin köşesine değiyor. İkisini aynı kolona hizalarsan
+     çizgi havada asılı kalıyor, değme kayboluyor. */
+  const KARELER = [
+    '\\           /\n ( . ) ( . )',
+    ' /         /\n(.  ) (.  )',
+    '\\         \\\n (  .) (  .)'
+  ];
+  islemde = true;
+  const kare = document.createElement('span');
+  kare.className = 'ok';
+  /* line-height 1: izler memelerden kopmasın */
+  kare.style.cssText = 'white-space:pre;font-size:1.25em;line-height:1';
+  kare.textContent = KARELER[0];
+  const satir = document.createElement('div');
+  satir.appendChild(kare);
+  termOut.appendChild(satir);
+  termBody.scrollTop = termBody.scrollHeight;
+  /* laf sallanma bitince düşüyor: animasyonun üstüne binerse ikisi de kaybediyor */
+  const bitir = () => {
+    satirYaz(`<span class="val">${en ? 'Oooh, and they are chubby too.' : 'Ooo memeler de tombiktoymuş.'}</span>`);
+    islemde = false;
+  };
+  /* reduced-motion açıkken sitenin geri kalanı gibi sessiz kal: kare sabit dursun */
+  if(reduced){ bitir(); return; }
+  /* orta → sol → orta → sağ: uçlar arasında ortadan geçiyor, yoksa sol uçtan sağ uca ışınlanıyor */
+  const sira = [0, 1, 0, 2];
+  let i = 0;
+  const zamanlayici = setInterval(() => {
+    kare.textContent = KARELER[sira[++i % sira.length]];
+    /* 12 = üç tam tur: döngü yarıda kesilmesin, sonra ortadaki karede duruyor */
+    if(i >= 12){ clearInterval(zamanlayici); kare.textContent = KARELER[0]; bitir(); }
+  }, 250);
 }
 
 
