@@ -1,0 +1,6 @@
+{
+  "interstitialEvery": 3,
+  "graceHours": 24,
+  "bannerEnabled": true,
+  "interstitialEnabled": true
+}
